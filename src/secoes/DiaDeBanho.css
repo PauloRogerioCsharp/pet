@@ -23,12 +23,15 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
-.dia-de-banho li p {
+.dia-de-banho p {
   margin: 8px 0 0;
   font-size: 16px;
 }
 
 @media (max-width: 800px) {
+  .dia-de-banho .cabecalho p {
+    margin-top: 14px;
+  }
   .dia-de-banho ol {
     grid-template-columns: 1fr;
     gap: 22px;

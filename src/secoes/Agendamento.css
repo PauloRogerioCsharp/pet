@@ -34,7 +34,7 @@
 .campo select {
   width: 100%;
   min-width: 0;
-  height: 48px;
+  height: 46.8px;
   padding: 0 13px;
   border: 1.5px solid var(--borda-campo);
   border-radius: 9px;
@@ -223,9 +223,6 @@
   .quadro-campos {
     gap: 14px 12px;
     padding: 18px;
-  }
-  .campo :is(input, select) {
-    height: 46.5px;
   }
   .campo:not(.meio) {
     grid-column: 1 / -1;
