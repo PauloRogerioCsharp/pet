@@ -1,0 +1,36 @@
+.dia-de-banho {
+  background: var(--tinta);
+  color: #c9d6e4;
+}
+.dia-de-banho h2,
+.dia-de-banho h3 {
+  color: #fff;
+}
+.dia-de-banho ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dia-de-banho li {
+  padding-top: 18px;
+  border-top: 4px solid var(--sol);
+}
+.dia-de-banho time {
+  color: var(--sol);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.dia-de-banho li p {
+  margin: 8px 0 0;
+  font-size: 16px;
+}
+
+@media (max-width: 800px) {
+  .dia-de-banho ol {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
