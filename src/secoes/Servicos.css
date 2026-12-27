@@ -1,0 +1,48 @@
+.servicos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 2px solid var(--tinta);
+}
+.servicos article {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  gap: 16px;
+  padding: 26px 26px 26px 0;
+  border-bottom: 1px solid var(--linha);
+}
+.icone-servico {
+  width: 46px;
+  height: 46px;
+  fill: none;
+  stroke: var(--grama);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.servicos p {
+  margin: 7px 0 12px;
+  font-size: 16px;
+}
+.servicos small {
+  display: flex;
+  gap: 14px;
+  font-size: 15px;
+  color: var(--tinta);
+}
+.servicos small b {
+  color: var(--grama);
+}
+
+@media (max-width: 1100px) {
+  .servicos {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 800px) {
+  .servicos {
+    grid-template-columns: 1fr;
+  }
+  .servicos article {
+    padding-right: 0;
+  }
+}

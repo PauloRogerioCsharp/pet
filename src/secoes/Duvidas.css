@@ -1,0 +1,47 @@
+.duvidas {
+  background: var(--nevoa);
+}
+.duvidas .largura {
+  display: grid;
+  grid-template-columns: 4fr 7fr;
+  gap: 56px;
+}
+.duvidas details {
+  padding: 17px 0;
+  border-top: 1px solid #b9c8d2;
+}
+.duvidas details:last-child {
+  border-bottom: 1px solid #b9c8d2;
+}
+.duvidas summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  list-style: none;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--tinta);
+  cursor: pointer;
+}
+.duvidas summary::-webkit-details-marker {
+  display: none;
+}
+.duvidas summary::after {
+  content: '+' / '';
+  font-size: 23px;
+  line-height: 1;
+}
+.duvidas details[open] summary::after {
+  content: '–' / '';
+}
+.duvidas details p {
+  max-width: 62ch;
+  margin: 9px 0 0;
+}
+
+@media (max-width: 800px) {
+  .duvidas .largura {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}

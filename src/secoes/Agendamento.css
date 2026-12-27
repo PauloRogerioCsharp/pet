@@ -1,0 +1,230 @@
+.agendamento {
+  display: grid;
+  grid-template-columns: 7fr 4fr;
+  gap: 28px;
+  align-items: start;
+}
+.quadro-campos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px 18px;
+  align-items: start;
+  padding: 28px;
+  border: 1px solid var(--linha);
+  border-radius: 16px;
+}
+.linha-inteira {
+  grid-column: 1 / -1;
+}
+
+.campo label,
+.quadro-campos legend {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--tinta);
+}
+.campo label {
+  display: block;
+  margin-bottom: 5px;
+}
+.quadro-campos legend {
+  margin-bottom: 5px;
+}
+.campo input,
+.campo select {
+  width: 100%;
+  min-width: 0;
+  height: 46.8px;
+  padding: 0 13px;
+  border: 1.5px solid var(--borda-campo);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--tinta);
+  font-size: 16px;
+  font-weight: 400;
+}
+.campo select {
+  appearance: none;
+  padding-right: 32px;
+  text-overflow: ellipsis;
+}
+.campo select:disabled {
+  background: var(--nevoa);
+  opacity: 1;
+}
+.campo input::placeholder {
+  color: #5f6f7f;
+  opacity: 1;
+}
+.selecao {
+  position: relative;
+  display: block;
+}
+.selecao::after {
+  content: '▾' / '';
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: 16px;
+  color: var(--tinta);
+  pointer-events: none;
+}
+.campo :is(input, select):focus-visible {
+  outline: 2px solid var(--grama);
+  outline-offset: -1.5px;
+  border-color: var(--grama);
+  box-shadow: 0 0 0 3px #bfe0cb;
+}
+.campo [aria-invalid='true'] {
+  border-color: var(--erro);
+}
+.erro,
+.dica {
+  display: block;
+  margin-top: 5px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.erro {
+  color: var(--erro);
+}
+.dica {
+  color: var(--texto);
+}
+
+.horarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.horarios label {
+  position: relative;
+}
+.horarios span {
+  display: block;
+  padding: 8px 14px;
+  border: 1.5px solid var(--borda-campo);
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--tinta);
+  cursor: pointer;
+}
+.horarios :enabled:not(:checked) + span:hover {
+  border-color: var(--grama);
+  background: #e8f3ec;
+}
+.horarios :checked + span {
+  border-color: var(--grama);
+  background: var(--grama);
+  color: #fff;
+  font-weight: 700;
+}
+.horarios :disabled + span {
+  border-color: var(--linha);
+  color: #66737f;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+.marcar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  color: var(--tinta);
+  cursor: pointer;
+}
+.marcar input {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  margin: 0;
+  appearance: none;
+  border: 1.5px solid var(--borda-campo);
+  border-radius: 5px;
+  background: #fff;
+  color: #fff;
+  cursor: pointer;
+}
+.marcar input:checked {
+  border-color: var(--grama);
+  background: var(--grama);
+}
+.marcar input:checked::before {
+  content: '✓' / '';
+  font: 700 14px/1 sans-serif;
+}
+/* Em alto contraste as cores de fundo somem: volta a caixa do sistema. */
+@media (forced-colors: active) {
+  .marcar input {
+    appearance: auto;
+  }
+}
+
+.quadro-resumo {
+  padding: 26px;
+  border-radius: 16px;
+  background: var(--sol-claro);
+}
+.quadro-resumo .botao {
+  width: 100%;
+}
+.quadro-resumo p {
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+.resumo {
+  display: grid;
+  gap: 9px;
+  margin: 16px 0;
+  font-size: 16px;
+}
+.resumo > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+.resumo dd {
+  min-width: 0;
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+  color: var(--tinta);
+  overflow-wrap: anywhere;
+}
+.resumo .valor {
+  flex: none;
+}
+.resumo .resumo-total {
+  padding-top: 12px;
+  border-top: 2px solid var(--tinta);
+  font-size: 20px;
+}
+
+.confirmacao {
+  max-width: 620px;
+}
+.confirmacao .confirmacao-aviso {
+  font-size: 16px;
+  color: var(--tinta);
+}
+
+@media (max-width: 1000px) {
+  .agendamento {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+@media (max-width: 800px) {
+  .quadro-campos {
+    gap: 14px 12px;
+    padding: 18px;
+  }
+  .campo:not(.meio) {
+    grid-column: 1 / -1;
+  }
+}
