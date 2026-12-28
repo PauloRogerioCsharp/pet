@@ -1,0 +1,197 @@
+:root {
+  --tinta: #1b2a41;
+  --texto: #43536a;
+  --grama: #2f7a4c;
+  --sol: #ffc145;
+  --sol-claro: #fff3d3;
+  /* Um tom abaixo do coral da proposta (#d6451d), que não chega a 4,5:1 com o texto branco. */
+  --coral: #cf4019;
+  --nevoa: #f1f6f8;
+  --linha: #cfdbe2;
+  --borda-campo: #7b8d9d;
+  --erro: #b3261e;
+  --fonte-titulo: 'Trebuchet MS', 'Segoe UI', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--texto);
+  font: 17px/1.55 'Segoe UI', system-ui, sans-serif;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+a {
+  color: inherit;
+}
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+legend {
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+.marca {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  line-height: 1.1;
+  color: var(--tinta);
+  text-wrap: balance;
+}
+h2 {
+  font-size: 38px;
+  letter-spacing: -0.5px;
+}
+h3 {
+  font-size: 21px;
+}
+
+section {
+  padding: 84px 0;
+}
+.largura {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  margin-bottom: 34px;
+}
+.cabecalho p {
+  max-width: 44ch;
+  margin: 0;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 25px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.marca svg {
+  width: 42px;
+  height: 46px;
+}
+
+.botao {
+  display: inline-block;
+  padding: 13px 22px;
+  border: 2px solid var(--coral);
+  border-radius: 10px;
+  background: var(--coral);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.botao:hover {
+  border-color: #ad3310;
+  background: #ad3310;
+}
+.botao.vazado {
+  border-color: var(--tinta);
+  background: transparent;
+  color: var(--tinta);
+}
+.botao.vazado:hover {
+  background: var(--tinta);
+  color: #fff;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+th:first-child {
+  text-align: left;
+}
+th {
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+/* Anel de foco: escuro nas áreas claras, amarelo nas escuras. */
+:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 3px;
+}
+:is(.aviso, .dia-de-banho, .rodape) :focus-visible {
+  outline-color: var(--sol);
+}
+/* O rádio desenhado pelo rótulo mostra o foco no próprio desenho. */
+label:has(> .so-leitor:focus-visible) {
+  outline: 3px solid var(--tinta);
+  outline-offset: 3px;
+  border-radius: 9px;
+}
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 800px) {
+  section {
+    padding: 54px 0;
+  }
+  h2 {
+    font-size: 30px;
+  }
+  .largura {
+    padding: 0 20px;
+  }
+  .cabecalho {
+    display: block;
+  }
+  .cabecalho p {
+    margin-top: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  a,
+  button,
+  .horarios span {
+    transition:
+      background-color 0.15s,
+      border-color 0.15s,
+      color 0.15s;
+  }
+}

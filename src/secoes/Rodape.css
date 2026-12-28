@@ -1,0 +1,44 @@
+.rodape {
+  padding: 44px 0;
+  background: var(--tinta);
+  color: #c9d6e4;
+  font-size: 15px;
+}
+.rodape .largura {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 32px;
+}
+.rodape .marca,
+.rodape b {
+  color: #fff;
+}
+.rodape b {
+  display: block;
+  margin-bottom: 8px;
+}
+.rodape a {
+  display: block;
+  width: fit-content;
+  line-height: 1.9;
+  text-decoration: none;
+}
+.rodape a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.rodape-demo {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: 18px;
+  border-top: 1px solid #3a4c68;
+}
+
+@media (max-width: 800px) {
+  .rodape .largura {
+    grid-template-columns: 1fr 1fr;
+  }
+  .rodape-marca {
+    grid-column: 1 / -1;
+  }
+}
